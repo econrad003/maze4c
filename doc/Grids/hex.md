@@ -4,6 +4,7 @@
 
 1. Grid specifications
 2. Creating a maze
+3. Graphics
 
 ## 1. Grid specifications
 
@@ -232,7 +233,7 @@ Module *HexCell* defines the following directional labels:
 
 In addition, there are the six properties (*HexCell.down*, *HexCell.forward\_down*, *etc.)* that were used in the example above.  There are also directional setter methods which are intended for use in configuration by the *HexCell* class and by classes that use *HexCell* as a base.
 
-## 2 Maze creation
+## 2. Maze creation
 
 Any of the general algorithms can be used to create a hexagonal maze.  Algorithms that are specific to other grid types (like class *OblongGrid*) will, in general, fail to work.
 
@@ -306,4 +307,116 @@ We can of course use a number of other algorithms, including the growing tree al
     ╱  ╲__   ╲__    __╱   __╱   __╱   __╱   __    __    __    __╱
     ╲__╱  ╲__╱  ╲__╱  ╲__╱  ╲__╱  ╲__╱  ╲__╱  ╲__╱  ╲__╱  ╲__╱
 ```
-Reasonable mazes can be produced in a command-line shell, as illustrated above.  As my time permits, I will come up with a spider graphics module that uses *matplotlib*.
+Reasonable mazes can be produced in a command-line shell, as illustrated above.  In the next section, we look at producing an image of a hexagonal maze using the spider graphics module based on *matplotlib*.
+
+## 3. Graphics
+
+We will take this in steps.  The first step is to create the maze.
+
+### 3.1 Create the grid
+
+First we create the grid and embed it in a *Maze* object.  The Python code is straightforward:
+
+```
+    maze4c$ python
+    Python 3.10.12
+    >>> from mazes.Grids.hex import HexGrid
+    >>> from mazes.maze import Maze
+    >>> maze = Maze(HexGrid(8, 10))
+```
+
+In our graphic, we will color one of the cells.  The cell in the lower left has index (2, 1).  In review, since it is in a column which drops to the lowest point in the figure, it is an "even" cell.  Cells in the columns which reach the highest points are odd cells.  To work out the index, use the *rowstat* or the *colstat* method.
+
+```
+    >>> maze.grid.colstat(0, 0)
+    (2, 1, 15, 8, 2)
+```
+Column zero of even cells has x coordinate 2 and y coordinates ranging from 1 to 15 in steps of 2.  There are 8 cells in the column.
+
+Alternatively, using *rowstat*:
+```
+>>> maze.grid.rowstat(0, 0)
+(2, 56, 1, 10, 6)
+```
+Row zero of even cells has y coordinate 1 and x coordinates ranging from 2 to 56 in steps of 6.  There are 10 cells in this even row.
+
+Let's label our chosen cell:
+```
+>>> cell1 = maze.grid[2, 1]
+>>> cell1.label = "X"
+```
+
+### 3.2 Carve the maze
+
+We have an empty grid embedded in a maze oject.  So we need to carve some passages.  For this, we'll use the Simplified Prim algorithm starting on the selected cell.  We display the maze on the console for comparison.
+
+```
+    >>> from mazes.Algorithms.simplified_Prim import NotPrim
+    >>> print(NotPrim.on(maze, start_cell=cell1))
+              Simplified "Prim" (statistics)
+                                visits      319
+                            start cell  (2, 1)
+                   maximum list length       37
+                                 cells      160
+                              passages      159
+    >>> print(maze)
+        __    __    __    __    __    __    __    __    __    __
+     __╱  ╲__╱  ╲__╱  ╲__╱  ╲__╱  ╲__╱  ╲__╱  ╲__╱  ╲__╱  ╲__╱  ╲
+    ╱   __╱  ╲  ╱  ╲  ╱  ╲__    __    __    __    __    __   ╲  ╱
+    ╲  ╱   __╱   __╱  ╲  ╱   __╱  ╲__╱  ╲__╱  ╲__   ╲__   ╲__╱  ╲
+    ╱   __╱  ╲  ╱   __╱  ╲  ╱  ╲  ╱   __╱   __   ╲__   ╲__╱   __╱
+    ╲  ╱   __╱  ╲  ╱  ╲  ╱  ╲  ╱   __╱   __   ╲__╱  ╲__    __╱  ╲
+    ╱   __╱  ╲  ╱   __╱  ╲  ╱  ╲           ╲__    __╱  ╲__    __╱
+    ╲      __╱   __    __╱  ╲  ╱  ╲__╱  ╲__╱  ╲__    __   ╲__   ╲
+    ╱  ╲__╱  ╲     ╲__╱   __    __   ╲__    __   ╲__   ╲__╱  ╲__╱
+    ╲  ╱  ╲__   ╲__╱     ╱  ╲__╱  ╲     ╲__   ╲__   ╲__   ╲  ╱  ╲
+    ╱  ╲  ╱  ╲  ╱  ╲  ╱         __╱  ╲__╱  ╲__╱  ╲__╱  ╲__   ╲  ╱
+    ╲      __╱   __   ╲__╱  ╲     ╲      __    __    __   ╲__   ╲
+    ╱  ╲__╱   __╱  ╲__╱  ╲  ╱  ╲  ╱  ╲__╱  ╲__╱  ╲__╱  ╲__   ╲  ╱
+    ╲  ╱  ╲  ╱   __╱   __╱  ╲__╱  ╲__╱   __            ╱  ╲__╱  ╲
+    ╱  ╲      __   ╲  ╱  ╲__╱         __   ╲__╱  ╲__╱   __╱  ╲  ╱
+    ╲  ╱  ╲  ╱  ╲__╱   __   ╲__╱  ╲__   ╲__╱  ╲  ╱  ╲__╱   __╱  ╲
+    ╱X  __╱   __    __╱   __╱   __   ╲__    __╱   __    __   ╲__╱
+    ╲__╱  ╲__╱  ╲__╱  ╲__╱  ╲__╱  ╲__╱  ╲__╱  ╲__╱  ╲__╱  ╲__╱
+```
+
+### 3.3 Draw the maze
+
+We need to import the drawing class:
+
+```
+    >>> from mazes.Graphics.hex import Apis
+```
+This takes a second or two to initialize the underlying *matplotlib* package.
+
+We need to create an instance, and we should give the drawing a title.
+```
+    >>> honeybee = Apis(maze)
+    >>> honeybee.title("Simplified Prim on a honeycomb")
+```
+
+Since we are coloring a cell, we need to supply a fill color array -- a dictionary which maps cells to colors. The *fillcolors* array is optional.  The default for the *setup* method is no fills.
+
+```
+>>> fills = {cell1:"lightblue"}
+>>> honeybee.setup(fillcolors=fills)
+```
+
+Next we draw the maze:
+```
+>>> honeybee.draw_maze()
+```
+
+### 3.4 Render the maze
+
+At this point, the dawing is just bits in computer memory -- zeros and ones.  We need to put it in a more human form.  If we want to save it to a file, we can either do it using the save tool, or we can save it programmatically.  To save it programmatically, we use the *save_image* method before(!) we render the image using the *show* method:
+
+```
+>>> honeybee.save_image("gallery/hex/ex1_sprim.png")
+>>> honeybee.show()
+```
+
+Here is the result:
+
+![Simplified Prim on a hexagonal grid](ex1_sprim.jpg)
+

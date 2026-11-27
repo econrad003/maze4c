@@ -3,7 +3,9 @@
 ## Release 0.12.2.1 - November 2026 - hexagonal grids
 
 1. module *mazes.Grids.hex*, class *HexGrid*
-2. documentation *doc/Grids/hex*
+2. documentation *doc/Grids/hex.md*
+3. graphics driver *mazes/Graphics/hex*
+4. gallery *gallery/hex*
 
 ## Release 0.12.2 - September/Ocober 2026 - mazes from tilings
 

@@ -1,5 +1,10 @@
 # Change Log
 
+## Release 0.12.2.1 - November 2026 - hexagonal grids
+
+1. module *mazes.Grids.hex*, class *HexGrid*
+2. documentation *doc/Grids/hex*
+
 ## Release 0.12.2 - September/Ocober 2026 - mazes from tilings
 
 1. **Tetris tiles** - using tetris tiles (and similar tiles built from square cells) to create mazes.  A set of "Quintris" tiles has been included as a demonstration of some of the possibilities.  Each tile forms a small connected grid of several cells (four cells for Tetris, or five cells for "Quintris").

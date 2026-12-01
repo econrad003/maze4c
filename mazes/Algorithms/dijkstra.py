@@ -250,7 +250,7 @@ class Dijkstra(object):
 
     @property
     def diameter(self):
-        """if the maze is a tree, this give the length of a longest path"""
+        """if the maze is a tree, this gives the length of a longest path"""
         if self.distance(self.target) != float("inf"):
                     # rerun with an empty target
             print("diameter: pass 1")

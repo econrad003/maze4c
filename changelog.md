@@ -1,11 +1,13 @@
 # Change Log
 
-## Release 0.12.2.1 - November 2026 - hexagonal grids
+## Release 0.12.2.1 - November/December 2026 - sigma and delta grids
 
-1. module *mazes.Grids.hex*, class *HexGrid*
-2. documentation *doc/Grids/hex.md*
-3. graphics driver *mazes/Graphics/hex*
-4. gallery *gallery/hex*
+1. module *mazes.Grids.hex*, class *HexGrid* (hexagonal cells arranged in a honeycomb grid)
+2. module *mazes.Grids.delta*, class *DeltaGrid* (triangular cells arranged in grids in four different shapes)
+3. documentation *doc/Grids/hex.md* and *doc/Grids/delta.md*
+4. graphics drivers *mazes/Graphics/hex* (class Apis) and *mazes/Graphics/delta* (class Albumares) -- *Apis* is basically a honeybee, while *Albumares* is an animal from the Ediacaran era which exhibited three-fold symmetry.  (With hexagons and and triangles, I felt that naming these driver classes after 8-legged spiders didn't do the mazes any justice.  And I had to reach back to pre-Cambrian fauna for good examples of three-fold symmetry.)
+5. galleries *gallery/hex* and *gallery/delta*
+6. cosmetic changes (spelling or English grammar corrections in commentary) -- *mazes/Algorithms/dijkstra.py*, *mazes/Graphics/hex.py* and *mazes/Queues/split_stack.py*
 
 ## Release 0.12.2 - September/Ocober 2026 - mazes from tilings
 

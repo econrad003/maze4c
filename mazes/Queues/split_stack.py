@@ -93,7 +93,7 @@ from mazes.gqueue import GeneralizedQueue, JettisonError
 class SplitStack(GeneralizedQueue):
     """A beginning of the second line in, first out queuing structure"""
 
-    NAME = "Split Queue"
+    NAME = "Split Stack"
 
     __slots__ = ('__deque', '__stack', '__target', '__dirty')
 

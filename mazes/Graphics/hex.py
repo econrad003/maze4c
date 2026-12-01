@@ -112,7 +112,7 @@ class Apis(Insect):
             #       backward down   (x-2, y√3)      (x-1, (y-1)√3)
 
     def vertices(self, x, y):
-        """return the hexagon as a lists of its coordinates"""
+        """return the hexagon as lists of its coordinates"""
         xs = [x-1, x+1, x+2, x+1, x-1, x-2, x-1]
         y1, y2, y3 = (y-1)*SQRT_3, y*SQRT_3, (y+1)*SQRT_3
         ys = [y1, y1, y2, y3, y3, y2, y1]

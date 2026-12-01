@@ -5,6 +5,7 @@
 1. Grid specifications
 2. Creating a maze
 3. Graphics
+4. Demo module (script)
 
 ## 1. Grid specifications
 
@@ -418,5 +419,125 @@ At this point, the dawing is just bits in computer memory -- zeros and ones.  We
 
 Here is the result:
 
-![Simplified Prim on a hexagonal grid](ex1_sprim.jpg)
+![Simplified Prim on a hexagonal delta grid](ex1_sprim.jpg)
 
+
+## 4. Demo module
+
+There is a script which packages much of the above into a small executable Python module.  It is *demos/hex.py*.  The instructions are in the module or can be obtained using the *-h* or *--help* option:
+
+```
+    maze4c$ python -m demos.hex -h
+    usage: hex.py [-h] [-a ALGORITHM] [-D] [-H HOT HOT HOT]
+                  [-C COLD COLD COLD] [--title TITLE] [-o OUTPUT]
+                  [--dpi DPI]  rows cols
+
+    Sigma maze generator
+
+    positional arguments:
+        rows            the number of 'even' cells in the base
+        cols            the number of cells in any column
+
+    options:
+        -h, --help      show this help message and exit
+        -a ALGORITHM, --algorithm ALGORITHM
+                        a string which identifies the maze carving algorithm
+
+    graphics:               output options
+        -D, --distance  color by distance using Djikstra's algorithm
+        -H HOT HOT HOT, --hot HOT HOT HOT
+                        distance map hot RGB color (default: 0.99 0.4 0.4)
+        -C COLD COLD COLD, --cold COLD COLD COLD
+                        distance map cold RGB color (default: 0.65 0.80 0.9)
+        --title TITLE   an optional title
+        -o OUTPUT, --output OUTPUT
+                        a file (e.g. maze.png) to save the output (optional)
+        --dpi DPI       dots per inch for the saved figure (optional)
+
+    description:
+
+      Sigma mazes are honeycomb mazes -- mazes whose cells are hexagons.
+
+      The following algorithms are supported:
+        Aldous/Broder - "a" or "ab"
+        breadth-first search - "b" or "bfs"
+        depth-first search - "d" or "dfs"
+        Kruskal - "k"
+        Prim - "p"
+        Simplified Prim - "s"
+        Vertex Prim - "p"
+        Wilson - "w"
+      The algorithm strings are case insensitive and only the
+      first character is significant. The default is a depth-first
+      search.
+```
+
+### Example 4.1
+
+Here is our first example:
+
+![Depth-first search on a sigma grid](sigma-14-20.png)
+
+Here is the actual run:
+
+```
+    maze4c$ python -m demos.hex 14 20 -D -o doc/Grids/sigma-14-20.png
+    Namespace(rows=14, cols=20, algorithm='d', distance=True,
+             hot=(0.99, 0.4, 0.4), cold=(0.65, 0.8, 0.9),
+             title='', output='doc/Grids/sigma-14-20.png', dpi=-1)
+    honeycomb maze: rows=14, cols=20
+    honeycomb maze: #cells = 560
+          Depth-first Search (DFS) (statistics)
+                            visits     1119
+                        start cell  (8, 11)
+               maximum stack depth      248
+                             cells      560
+                          passages      559
+    Dijkstra: start=(2, 1), farthest=(8, 11) distance=225
+    Dijkstra: source=(8, 11), sink=(26, 17) diameter=247
+    cold color (RGB): (0.65, 0.8, 0.9)
+     hot color (RGB): (0.99, 0.4, 0.4)
+    Saving to: doc/Grids/sigma-14-20.png
+```
+
+Let's look at the command line:
+
+```
+    python -m demos.hex 14 20 -D -o doc/Grids/sigma-14-20.png
+```
+
+*  *python -m demos.hex* - execute the script
+* *14* - the number of cells in an "even row"; also the number in an "odd row"
+* *20* - the number of cells in a column
+* *-D* - request a distance-colored maze
+* *-o doc/Grids/sigma-14-20.png* - request that a file be output
+
+In the display, note that 14x20=280.  There are 280 'even' cells and 280 'odd' cells for a total of 560 cells.  The hot color (light red) marks cells close to the cell identified as the source; the cold color (light blue) marks cells that are far away from the source.  The diameter of the maze (247) is the distance from source to the cells that are furthest away. It is also the longest distance from any cell to any other cell.  (One of those furthest cells from the source is the sink.)
+
+## Example 4.2
+
+If we want an algorithm other than DFS, we need to says so.  The option *-a p* is used to indicate Prim's algorithm.  Here is the result:
+
+![Prim's algorithm on a sigma grid](sigma-14-20-Prim.png)
+
+And here is the command line input and output:
+```
+    maze4c$ python -m demos.hex 14 20 -a p -D
+                        -o doc/Grids/sigma-14-20-Prim.png
+    Namespace(rows=14, cols=20, algorithm='p', distance=True,
+              hot=(0.99, 0.4, 0.4), cold=(0.65, 0.8, 0.9),
+              title='', output='doc/Grids/sigma-14-20-Prim.png',
+              dpi=-1)
+    honeycomb maze: rows=14, cols=20
+    honeycomb maze: #cells = 560
+          Arc Growing Tree (statistics)
+                            visits     1101
+                        start cell  (53, 18)
+                             cells      560
+                          passages      559
+    Dijkstra: start=(2, 1), farthest=(116, 23) distance=84
+    Dijkstra: source=(116, 23), sink=(23, 20) diameter=96
+    cold color (RGB): (0.65, 0.8, 0.9)
+     hot color (RGB): (0.99, 0.4, 0.4)
+    Saving to: doc/Grids/sigma-14-20-Prim.png
+```

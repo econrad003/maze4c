@@ -1,5 +1,15 @@
 # Change Log
 
+## Release 0.12.2.2 - December 2026 - Kepler's pentagonal grid
+
+This group of enhancements adds a new grid type based on a 1619 tesselation of the plane by Johannes Kepler.  The tesselation uses a regular pentagon, a regular decagon, a regular pentagram, and, always in pairs, a slighty truncated variant of the decagon.  This is experimental and functional implementation, but not a full implementation.  See the documentation for details.
+
+1. *doc/Grids/kepler5.md* - the documentation.  Five image files (*kepler5_\*.png*) in the same folder are used in the documentation.
+2. *mazes.Graphics.starfish* - a graphics driver using *matplotlib*
+3. *mazes.Grids.kepler5* - grid and cell definitions
+4. *tests.kepler5_1*, *tests.kepler5_2* and *tests.kepler5_3* - test modules
+5. *tests.polygons* - proof of concept module
+
 ## Release 0.12.2.1 - November/December 2026 - sigma and delta grids
 
 1. module *mazes.Grids.hex*, class *HexGrid* (hexagonal cells arranged in a honeycomb grid)

@@ -1,5 +1,14 @@
 # Change Log
 
+## Release 0.12.2.3 - December 2026 - Floret pentagonal grid
+
+A grid type based on a semi-regular pentagonal tile.
+
+1. *doc/Grids/floret5.md* - the documentation, including four image files.
+2. *mazes.Grids.floret5* - the grid module with three classes: the grid class *Floret5Grid*, a floret class *Floret5*, and a pentagonal cell class *Petal5*.  The implementation works with the *Starfish* graphics driver (module *mazes.Graphics.starfish*) from Release 0.12.2.2 earlier thus month.
+3. *tests.hexagons* and *tests.pentagonal_floret* - proof of concept tests.
+4. *demos.floret5* - produce a maze using Wilson's algorithm.
+
 ## Release 0.12.2.2 - December 2026 - Kepler's pentagonal grid
 
 This group of enhancements adds a new grid type based on a 1619 tesselation of the plane by Johannes Kepler.  The tesselation uses a regular pentagon, a regular decagon, a regular pentagram, and, always in pairs, a slighty truncated variant of the decagon.  This is experimental and functional implementation, but not a full implementation.  See the documentation for details.

@@ -1,5 +1,14 @@
 # Change Log
 
+## Release 0.12.2.4 - December 2026 - Oblong weave grid
+
+This has been on my plate for quite a while.
+
+1. module *mazes.Grids.oblong\_weave* defines four classes: *WeaveMaze*, *\_WeaveGrid*, *OverCell* and *UnderCell*
+2. module *mazes.Graphics.oblong\_weave* is a graphics driver for oblong weave mazes.  It should also work with ordinary oblong grids (i.e. Von Neumann grids), but that needs to be tested.
+3. file *doc/Grids/oblong\_weave.md* documentation, including four graphic images *doc/Grids/weave\_Figure\_\*.png*
+4. modules *tests.oblong\_weave* and *tests.oblong\_weave2* for testing and to aid in writing documentation.
+
 ## Release 0.12.2.3 - December 2026 - Floret pentagonal grid
 
 A grid type based on a semi-regular pentagonal tile.

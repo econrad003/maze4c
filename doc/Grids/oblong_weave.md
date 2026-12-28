@@ -5,6 +5,8 @@
 1.  Weave mazes (a fairy tale)
 2.  Weave mazes by example
 3.  A more rational weave
+4.  Insets
+5.  Insets and weaves
 
 ## 1. Weave mazes (a fairy tale)
 
@@ -435,6 +437,231 @@ spider.show()
 
 Some noteworthy engineering features are (a) the long horizontal overpass in the upper left which spans over five tunnels, (b) the long vertical tunnel in the lower right which spans five overpasses, and (c) the tunnel in the lower left which leads into a long overpass spanning three tunnels.
 
-**Exercise 1:** Find two (simple) circuits.
+**Exercise 1:** Find two (simple) circuits in the maze.
 
-**Exercise 2:** Engineer a weave maze with some oddly interesting feature,
+**Exercise 2:** Engineer a weave maze with some oddly interesting feature.
+
+**Answer** (Exercise 1) The following image displays a circuit in the maze located in the lower left.  Note that it could not be introduced by Kruskal's algorithm, so it must involve overpasses and tunnels... A careful inspection shows that every cell in this circuit falls into at least one of the following categories:
+
+1.  An overpass
+2.  A tunnel
+3.  A neighbor of two tunnels
+4.  A neighbor of two overpasses
+5.  A neighbor of both a tunnel and an overpass
+
+In case, the circuit is a small rectangle.  The corners all fall in one of categories 3, 4, or 5.  The remaining cells are all either tunnels or overpasses.
+
+<div align="center">
+<img  src="weave_Figure_5.jpg" alt="a circuit of overpasses and tunnels"><br>
+<b>Figure 3.2</b> (<i>Detail</i>) The circuit consists entirely of overpasses and tunnels.
+</div>
+
+If you look closely, there are two(!) more (simple) circuits hiding in this detail. Every dependent set in the maze should contain at least one of these three circuits.  (A dependent set in a maze is a set of passages which do not form a forest, *i.e.* which contain a circuit.  An independent set is a forest.)
+
+
+## 4. Insets
+
+The regular drivers for rectangular mazes don't inset the maze.  The oblong weave graphics driver does inset the cells -- this driver can be used with ordinary Von Neumann mazes (grid class *OblongGrid*) as well as the oblong weave mazes.  The amount of inset can be controlled programmatically in driver setup.  In this section we create a distance-colored maze and use three different inset values. The ideal amount of inset is a matter of aesthetics and settings might vary depending on whether the maze has weaves or not.  The code is found in module *test.inset1*.  We will display the code here for reference.
+
+```python
+        # imports
+    from matplotlib.colors import to_rgb
+
+    from mazes.Grids.oblong import OblongGrid
+    from mazes.maze import Maze
+    from mazes.Algorithms.wilson import Wilson
+    from mazes.tools.distance_map import DistanceColoring
+    from mazes.Graphics.oblong_weave import Argiope
+```
+The first import maps named colors into RGB color values.  We will use crimson as a hot color, sky blue as a cold color, and goldrod to mark the source cell.  As noted, we are creating an ordinary rectangular maze (class *Maze*) on a Von Neumann grid (class *OblongGrid*).  The maze will be carved using Wilson's algorithm (class *Wilson*).  We are using the insets feature of the oblong weave graphics driver (class *Argiope*, named after the yellow garden spider, known for its durable webs). The cells will be colored using distance from a central cell (goldenrod), with nearby cells colored hot (crimson) and far away cells colored cold (sky blue).
+
+We create a grid, embed it in a *Maze* object, and carve the maze, all in the usual manner:
+```python
+        # create the grid
+    m, n = 13, 19
+    maze = Maze(OblongGrid(m, n))
+        # carve the maze
+    print(Wilson.on(maze))
+```
+The console report tells us the results of carving:
+```
+          Circuit-Eliminated Random Walk (Wilson) (statistics)
+                            visits       97
+                             cells      247
+                          passages      246
+                 paths constructed       97
+                     cells visited      905
+                          circuits      220
+                    markers placed      588
+                   markers removed      342
+                     starting cell  (10, 15)  
+```
+Next we use Dijkstra's algorithm to create the required color gradients:
+```python
+        # create a colormap
+    crimson = to_rgb("crimson")
+    skyblue = to_rgb("skyblue")
+    goldenrod = to_rgb("goldenrod")
+    colormap = DistanceColoring(maze, crimson, skyblue, goldenrod)
+```
+Dijkstra's algorithm locates a central cell and determines the diameter and distances from center:
+```
+    Dijkstra: starting at (7, 11)
+    diameter: pass 1 skipped
+    diameter: pass 2
+    diameter: start at (0, 17), farthest at (2, 10)
+    The results may mislead if the maze is not a tree.
+    diameter=97
+```
+The maze is a spanning tree (or perfect maze), so we have a definite center and diameter.  We now have the information to sketch the maze.  Our first sketch uses the default inset of 0.2.  (Insets are accepted if they are between 0.05 and 0.45.)  A small inset means a larger cell floor (or overpass in a weave) and a large inset means a smaller cell floor (or overpass).
+```python
+        # sketch the maze (default inset)
+    spider = Argiope(maze)
+    spider.setup(fillcolors=colormap.gradients)  # <== inset is set here!
+    spider.title("Wilson's Algorithm/Inset=0.2")
+    spider.draw_maze()
+    spider.fig.tight_layout()
+    spider.show()
+```
+
+Here is the result:
+
+<div align="center">
+<img  src="inset_Figure_1.png" alt="Rectangular maze/Wilson/distance-colored with inset=0.2 (default)"><br>
+<b>Figure 4.1</b> Distance-colored maze with inset=0.2 (default setting).
+</div>
+
+For a smaller inset, we change the *inset* option in setup:
+```python
+        # sketch the maze (default inset)
+    spider = Argiope(maze)
+    spider.setup(fillcolors=colormap.gradients, inset=0.1)  # <== HERE!
+    spider.title("Wilson's Algorithm/Inset=0.2")
+    spider.draw_maze()
+    spider.fig.tight_layout()
+    spider.show()
+```
+Except for the title, everything else is as before...
+
+<div align="center">
+<img  src="inset_Figure_2.png" alt="Rectangular maze/Wilson/distance-colored with inset=0.1 (default)"><br>
+<b>Figure 4.2</b> Distance-colored maze with inset=0.1 (less inset).
+</div>
+
+For a larger inset, we change the *inset* option in setup... (and the title!):
+```python
+        ...
+    spider.setup(fillcolors=colormap.gradients, inset=0.3)  # <== HERE!
+    spider.title("Wilson's Algorithm/Inset=0.3")
+        ...
+```
+
+<div align="center">
+<img  src="inset_Figure_3.png" alt="Rectangular maze/Wilson/distance-colored with inset=0.3 (default)"><br>
+<b>Figure 4.3</b> Distance-colored maze with inset=0.3 (more inset).
+</div>
+
+For comparison, we also sketch the same distance-colored maze with no inset.  Of course, we need to use a different driver:
+```python
+        # same maze, no inset
+    from mazes.Graphics.oblong1 import Pholcidae
+    spider = Pholcidae(maze)
+    spider.setup(fillcolors=colormap.gradients)
+    spider.title("Wilson's Algorithm/No Inset")
+    spider.draw_maze()
+    spider.fig.tight_layout()
+    spider.show()
+```
+Here is the result:
+
+<div align="center">
+<img  src="inset_Figure_4.png" alt="Rectangular maze/Wilson/distance-colored with no inset (oblong1 driver)"><br>
+<b>Figure 4.4</b> Distance-colored maze with no inset (<i>oblong1</i> driver).
+</div>
+
+## 5. Insets and weaves
+
+In this section, we display three examples of insets used with a weave maze.  (The maze was produced in the same way as the maze in Section 3.  We accordingly only display the relevant graphics code.)  More inset implies narrower passages and less inset conversely implies wider passages.  Increasing the insets makes tunnel entrances and exits longer (but narrower) and makes overpasses cover a larger area.  Conversely, reducing the insets makes tunnel entrances and exits shorter (but wider) and makes overpasses cover a smaller area.
+
+The first display is the default:
+```python
+    spider = Argiope(maze)
+    spider.setup(fillcolors=fills)
+    spider.title("Oblong Weave/Kruskal's Algorithm/inset 0.2 (default)")
+    spider.draw_maze()
+    spider.fig.tight_layout()
+    spider.show()
+```
+
+<div align="center">
+<img  src="weave_inset_Figure_1.png" alt="Weave maze/Kruskal/inset=0.2 (default)"><br>
+<b>Figure 5.1</b> Weave maze with default inset=0.2.
+</div>
+
+The second display reduces the inset:
+```python
+    spider = Argiope(maze)
+    spider.setup(fillcolors=fills, inset=0.1)
+    spider.title("Oblong Weave/Kruskal's Algorithm/inset 0,1 (less)")
+    spider.draw_maze()
+    spider.fig.tight_layout()
+    spider.show()
+```
+
+<div align="center">
+<img  src="weave_inset_Figure_2.png" alt="Weave maze/Kruskal/inset=0.1 (less)"><br>
+<b>Figure 5.2</b> Weave maze with low inset=0.1.
+</div>
+
+The third display increases the inset:
+```python
+    spider = Argiope(maze)
+    spider.setup(fillcolors=fills, inset=0.3)
+    spider.title("Oblong Weave/Kruskal's Algorithm/inset 0.3 (more)")
+    spider.draw_maze()
+    spider.fig.tight_layout()
+    spider.show()
+```
+
+<div align="center">
+<img  src="weave_inset_Figure_3.png" alt="Weave maze/Kruskal/inset=0.3 (less)"><br>
+<b>Figure 5.3</b> Weave maze with high inset=0.3.
+</div>
+
+Here is the console report on maze creation
+```
+    Weaving statistics:
+       prepare for east/west tunnel            20
+       prepare for north/south tunnel          71
+       survey rejects                          23
+
+            (before carving)
+    isolated basement cells            91
+    complete tunnels         `          0
+                                   ------
+    total tunnels                      91
+
+            (after carving tunnels and overpasses)
+
+          Kruskal (statistics)
+                            visits      163
+                 components (init)       61
+               queue length (init)      173
+                             cells      338
+                          passages       60
+                components (final)        1
+              queue length (final)       10
+
+    complete tunnels         `         91
+                                   ------
+    total tunnels                      91
+``` 
+
+This particular maze (like its counterpart in Section 3) is not circuit-free as there are two extra edges:
+```
+    len(maze.grid)
+    338                             # 338 cells
+    len(maze)
+    339                             # 339 edges (337 needed for spanning)
+```
+Finding the circuits is left as an exercise.

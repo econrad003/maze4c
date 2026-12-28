@@ -1,5 +1,5 @@
 """
-mazes.tests.oblong_weave2 - another simple test of the oblong weave grid driver
+tests.oblong_weave2 - another simple test of the oblong weave grid driver
 Eric Conrad
 Copyright ©2026 by Eric Conrad.  Licensed under GPL.v3.
 

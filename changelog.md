@@ -1,5 +1,10 @@
 # Change Log
 
+## Release 0.12.2.4-1 - December 2026 - Oblong weave grid/insets
+
+1. I can confirm that module *mazes.Graphics.oblong\_weave* does work with ordinary oblong grids (i.e. Von Neumann grids).
+2. file *doc/Grids/oblong\_weave.md* documentation: added information on insets and use with ordinary rectangular grids.  Additional graphics (8 new image files) are included in the documentation.
+
 ## Release 0.12.2.4 - December 2026 - Oblong weave grid
 
 This has been on my plate for quite a while.
